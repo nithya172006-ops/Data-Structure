@@ -1,72 +1,69 @@
-class Contact {
-    String name;
-    String phone;
+#include <iostream>
+#include <string>
+using namespace std;
 
-    Contact(String name, String phone) {
-        this.name = name;
-        this.phone = phone;
+struct Contact {
+    string name;
+    string phone;
+};
+
+void merge(Contact arr[], int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+    Contact L[n1], R[n2];
+
+    for (int i = 0; i < n1; i++)
+        L[i] = arr[left + i];
+    for (int j = 0; j < n2; j++)
+        R[j] = arr[mid + 1 + j];
+
+    int i = 0, j = 0, k = left;
+
+    while (i < n1 && j < n2) {
+        if (L[i].name <= R[j].name) {
+            arr[k++] = L[i++];
+        } else {
+            arr[k++] = R[j++];
+        }
+    }
+
+    while (i < n1)
+        arr[k++] = L[i++];
+
+    while (j < n2)
+        arr[k++] = R[j++];
+}
+
+void mergeSort(Contact arr[], int left, int right) {
+    if (left < right) {
+        int mid = (left + right) / 2;
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+        merge(arr, left, mid, right);
     }
 }
 
-public class ContactListMergeSort {
+int main() {
+    int n;
+    cout << "Enter number of contacts: ";
+    cin >> n;
 
-    // Merge two sorted subarrays
-    public static void merge(Contact[] arr, int left, int mid, int right) {
-        int size1 = mid - left + 1;
-        int size2 = right - mid;
+    Contact contacts[n];
 
-        Contact[] leftArr = new Contact[size1];
-        Contact[] rightArr = new Contact[size2];
-
-        for (int i = 0; i < size1; i++)
-            leftArr[i] = arr[left + i];
-
-        for (int j = 0; j < size2; j++)
-            rightArr[j] = arr[mid + 1 + j];
-
-        int i = 0, j = 0, k = left;
-
-        while (i < size1 && j < size2) {
-            if (leftArr[i].name.compareToIgnoreCase(rightArr[j].name) <= 0) {
-                arr[k++] = leftArr[i++];
-            } else {
-                arr[k++] = rightArr[j++];
-            }
-        }
-
-        while (i < size1)
-            arr[k++] = leftArr[i++];
-
-        while (j < size2)
-            arr[k++] = rightArr[j++];
+    for (int i = 0; i < n; i++) {
+        cout << "\nEnter name: ";
+        cin >> contacts[i].name;
+        cout << "Enter phone number: ";
+        cin >> contacts[i].phone;
     }
 
-    // Recursive merge sort
-    public static void mergeSort(Contact[] arr, int left, int right) {
-        if (left < right) {
-            int mid = (left + right) / 2;
+    mergeSort(contacts, 0, n - 1);
 
-            mergeSort(arr, left, mid);
-            mergeSort(arr, mid + 1, right);
-            merge(arr, left, mid, right);
-        }
+    cout << "\n===== SORTED CONTACT LIST =====\n";
+    for (int i = 0; i < n; i++) {
+        cout << contacts[i].name << " - " << contacts[i].phone << endl;
     }
 
-    public static void main(String[] args) {
-
-        // Predefined contacts (NO input)
-        Contact[] contacts = {
-            new Contact("Riya", "9876543210"),
-            new Contact("Anu", "9123456789"),
-            new Contact("Karthik", "9988776655"),
-            new Contact("Bhavya", "9090909090")
-        };
-
-        mergeSort(contacts, 0, contacts.length - 1);
-
-        System.out.println("===== SORTED CONTACT LIST =====");
-        for (Contact c : contacts) {
-            System.out.println(c.name + " - " + c.phone);
-        }
-    }
+    return 0;
 }
